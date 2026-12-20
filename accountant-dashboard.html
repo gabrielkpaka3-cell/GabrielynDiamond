@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Accountant Dashboard | GABRIELYN D.T. FINANCIAL SYSTEM</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+      }
+
+      body {
+        background: #f2f4f8;
+        color: #202b3c;
+      }
+
+      header {
+        background: #10243e;
+        color: white;
+        padding: 20px 30px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+      }
+
+      header h2 {
+        color: #e2b64b;
+      }
+
+      .logout {
+        background: #c0392b;
+        color: white;
+        padding: 11px 18px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-weight: bold;
+      }
+
+      .logout:hover {
+        background: #962d22;
+      }
+
+      .logout:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+
+      main {
+        max-width: 1200px;
+        margin: 30px auto;
+        padding: 0 20px;
+      }
+
+      .welcome {
+        margin-bottom: 25px;
+      }
+
+      .welcome h1 {
+        margin-bottom: 8px;
+      }
+
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 20px;
+        margin-bottom: 25px;
+      }
+
+      .card {
+        background: white;
+        padding: 25px;
+        border-radius: 10px;
+        box-shadow: 0 3px 12px #00000010;
+        border-left: 5px solid #d4a72c;
+      }
+
+      .card h3 {
+        color: #536174;
+        font-size: 15px;
+        margin-bottom: 15px;
+      }
+
+      .card p {
+        font-size: 28px;
+        font-weight: bold;
+      }
+
+      .section {
+        background: white;
+        padding: 25px;
+        margin-top: 25px;
+        border-radius: 10px;
+        box-shadow: 0 3px 12px #00000010;
+      }
+
+      .section h2 {
+        margin-bottom: 20px;
+        color: #10243e;
+      }
+
+      .form-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 18px;
+      }
+
+      .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      label {
+        font-weight: bold;
+        font-size: 14px;
+      }
+
+      input,
+      select,
+      textarea {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #ccd3df;
+        border-radius: 5px;
+        font-size: 14px;
+      }
+
+      textarea {
+        min-height: 100px;
+        resize: vertical;
+      }
+
+      .submit-btn {
+        margin-top: 20px;
+        padding: 12px 22px;
+        background: #10243e;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-weight: bold;
+      }
+
+      .submit-btn:hover {
+        background: #1b3b60;
+      }
+
+      .submit-btn:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+
+      .expense-btn {
+        background: #b83227;
+      }
+
+      .expense-btn:hover {
+        background: #92271f;
+      }
+
+      .section-message {
+        margin-top: 15px;
+        font-size: 14px;
+      }
+
+      .info {
+        color: #687386;
+        line-height: 1.6;
+      }
+
+      footer {
+        text-align: center;
+        padding: 25px;
+        color: #687386;
+      }
+
+      @media (max-width: 600px) {
+        header {
+          padding: 18px;
+        }
+
+        header h2 {
+          font-size: 18px;
+        }
+
+        main {
+          margin: 20px auto;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <div>
+        <h2>GABRIELYN D.T. FINANCIAL SYSTEM</h2>
+        <p>Accountant Control Panel</p>
+      </div>
+
+      <button type="button" id="logoutButton" class="logout">Logout</button>
+    </header>
+
+    <main>
+      <!-- WELCOME -->
+
+      <div class="welcome">
+        <h1>Accountant Dashboard</h1>
+
+        <p>
+          Welcome,
+          <span id="accountantName">Loading...</span>
+        </p>
+
+        <p>Ma. Finda & Sons Printing Press</p>
+      </div>
+
+      <!-- FINANCIAL BALANCES -->
+
+      <div class="cards">
+        <div class="card">
+          <h3>USD Balance</h3>
+          <p id="usdBalance">$0.00</p>
+        </div>
+
+        <div class="card">
+          <h3>LRD Balance</h3>
+          <p id="lrdBalance">L$0.00</p>
+        </div>
+      </div>
+
+      <!-- MONEY RECEIVED -->
+
+      <div class="section">
+        <h2>1. Money Received</h2>
+
+        <p class="info">
+          Record all money received by the business, including customer payments
+          and business income.
+        </p>
+
+        <br />
+
+        <form id="incomeForm">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="incomeAmount">Amount</label>
+
+              <input
+                type="number"
+                id="incomeAmount"
+                min="0.01"
+                step="0.01"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="incomeCurrency">Currency</label>
+
+              <select id="incomeCurrency" required>
+                <option value="USD">USD - US Dollar</option>
+                <option value="LRD">LRD - Liberian Dollar</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="incomeCustomer">Customer Name</label>
+
+              <input type="text" id="incomeCustomer" maxlength="150" required />
+            </div>
+
+            <div class="form-group">
+              <label for="incomePayment">Payment Method</label>
+
+              <select id="incomePayment" required>
+                <option value="">Select Payment Method</option>
+                <option value="Cash">Cash</option>
+                <option value="Mobile Money">Mobile Money</option>
+                <option value="Bank Transfer">Bank Transfer</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="incomeReference">Reference Number</label>
+
+              <input type="text" id="incomeReference" maxlength="100" />
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-top: 18px">
+            <label for="incomeDescription">Description</label>
+
+            <textarea id="incomeDescription" required></textarea>
+          </div>
+
+          <button type="submit" class="submit-btn">
+            Record Money Received
+          </button>
+        </form>
+
+        <p id="incomeMessage" class="section-message"></p>
+      </div>
+
+      <!-- MONEY USED -->
+
+      <div class="section">
+        <h2>2. Money Used / Business Expenses</h2>
+
+        <p class="info">
+          Record every amount spent by the business. Include purchases of
+          materials, transportation, salaries, electricity and all other
+          business expenses. The amount will be deducted from the business
+          balance immediately and the Boss will be able to see the record.
+        </p>
+
+        <br />
+
+        <form id="expenseForm">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="expenseAmount">Amount Used</label>
+
+              <input
+                type="number"
+                id="expenseAmount"
+                min="0.01"
+                step="0.01"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="expenseCurrency">Currency</label>
+
+              <select id="expenseCurrency" required>
+                <option value="USD">USD - US Dollar</option>
+                <option value="LRD">LRD - Liberian Dollar</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="expenseRecipient"> Recipient / Supplier </label>
+
+              <input
+                type="text"
+                id="expenseRecipient"
+                maxlength="150"
+                placeholder="Name of person or supplier"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="expensePayment"> Payment Method </label>
+
+              <select id="expensePayment" required>
+                <option value="">Select Payment Method</option>
+                <option value="Cash">Cash</option>
+                <option value="Mobile Money">Mobile Money</option>
+                <option value="Bank Transfer">Bank Transfer</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="expenseReference"> Reference Number </label>
+
+              <input type="text" id="expenseReference" maxlength="100" />
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-top: 18px">
+            <label for="expensePurpose"> What Was the Money Used For? </label>
+
+            <textarea
+              id="expensePurpose"
+              maxlength="5000"
+              placeholder="Example: Purchased printing paper and ink for the business."
+              required
+            ></textarea>
+          </div>
+
+          <button type="submit" class="submit-btn expense-btn">
+            Record Money Used
+          </button>
+        </form>
+
+        <p id="expenseMessage" class="section-message"></p>
+      </div>
+
+      <!-- TRANSACTION HISTORY -->
+
+      <div class="section">
+        <h2>My Financial Records</h2>
+
+        <p class="info">View your recorded money received and money used.</p>
+
+        <p id="transactionHistoryMessage" class="section-message">
+          Transaction history will be connected next.
+        </p>
+      </div>
+
+      <!-- AUTHENTICATION MESSAGE -->
+
+      <div class="section">
+        <p id="message">Checking your Accountant account...</p>
+      </div>
+    </main>
+
+    <footer>GABRIELYN D.T. FINANCIAL SYSTEM</footer>
+
+    <script src="/js/accountant-dashboard.js" defer></script>
+  </body>
+</html>
